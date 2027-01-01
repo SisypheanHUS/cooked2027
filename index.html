@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>cooked2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c5271b'/%3E%3Cpath d='M7 13h18v9a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4zM6 11q1-4 10-4t10 4z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header class="band hero"><div class="in">
+<div class="row"><h1>cooked2027</h1><nav id="nav" hidden aria-label="Các phần"><a href="#viec">Việc</a><a href="#nhat-ky">Nhật ký</a><a href="#tien">Kiếm tiền</a><a href="#y-tuong">Ý tưởng</a></nav></div>
+<p class="sum" id="sum" role="status">Đang tải dữ liệu…</p>
+<div class="gate" id="gate" hidden><p>Trang cá nhân. Dữ liệu nằm trong một repo riêng tư, cần token GitHub để mở.</p>
+<ol><li>Mở <a href="https://github.com/settings/personal-access-tokens/new?name=cooked2027&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">trang tạo token</a>.</li><li>Ở Repository access, chọn Only select repositories, rồi chọn cooked2027-data.</li><li>Ở Permissions, kiểm tra Contents là Read and write. Tạo rồi dán token vào đây.</li></ol>
+<form id="gForm"><label>Token<input id="gToken" type="password" required autocomplete="off"></label><button>Mở bếp</button></form><p id="gMsg" role="alert"></p></div>
+<div class="stove" id="stove"></div></div></header>
+<main id="main" hidden>
+<section class="band" id="viec"><div class="in"><div class="row"><h2>Phiếu đang chờ</h2><div class="row"><select id="month" aria-label="Tháng" style="width:auto"></select><button class="main" data-a="newGoal">Thêm việc</button></div></div>
+<div class="rail" id="rail"></div></div></section>
+<section class="band diary" id="nhat-ky"><div class="in"><h2>Nhật ký</h2><p id="jSum"></p><div class="year" id="year" role="img" aria-label="Các ngày trong năm đã ghi"></div>
+<div class="two"><form id="jForm"><label>Hôm nay có gì?<textarea id="jText" rows="6" required placeholder="Đi bộ 15.000 bước, tập gym một tí"></textarea></label><label>Tiêu đề (không bắt buộc)<input id="jTitle" maxlength="200" autocomplete="off"></label><label>Tag, cách nhau bằng dấu phẩy (không bắt buộc)<input id="jTags" autocomplete="off"></label><label>Ngày (bỏ trống là hôm nay)<input id="jDate" type="date"></label><button class="main">Đăng</button></form>
+<div><label class="soft" for="jq">Tìm trong nhật ký</label><input id="jq" type="search" autocomplete="off"><div class="acts" id="jTagBar" style="margin:12px 0"></div><div id="posts"></div><button id="jMore" data-a="jmore" hidden>Xem ngày cũ hơn</button></div></div></div></section>
+<section class="band money" id="tien"><div class="in"><h2>Mỗi ngày một bước kiếm tiền</h2>
+<div class="figs" id="figs"></div><div class="days" id="days" role="img" aria-label="Số phút làm mỗi ngày"></div><div class="ends"><span>Ngày 1</span><span>Cao là nhiều phút, màu đỏ là ngày có tiền về</span><span id="last"></span></div>
+<div class="two"><form id="logForm"><label>Hôm nay làm gì?<input id="lText" required maxlength="300" autocomplete="off"></label><label>Thuộc ý tưởng<select id="lIdea"></select></label><div class="pair"><label>Số phút<input id="lMin" type="number" min="0" max="1440" inputmode="numeric"></label><label>Tiền về (đồng)<input id="lVnd" inputmode="numeric" autocomplete="off"></label></div><label>Ngày (bỏ trống là hôm nay)<input id="lDate" type="date"></label><button class="main">Ghi lại</button></form>
+<div><ul class="log" id="log"></ul><button id="more" data-a="more" hidden style="margin-top:12px">Xem tất cả</button></div></div></div></section>
+<section class="band" id="y-tuong"><div class="in"><div class="row"><h2>Ý tưởng kiếm tiền</h2><button class="main" data-a="newIdea">Thêm ý tưởng</button></div><div class="ideas" id="ideas"></div></div></section>
+<footer class="band"><div class="in row"><span class="soft" id="sync" role="status"></span><button id="out" data-a="out">Ngắt kết nối máy này</button></div></footer>
+</main>
+<dialog id="dlg" aria-labelledby="dTitle"><form id="dForm"><h2 id="dTitle"></h2><div id="dBody" style="display:grid;gap:12px"></div><div class="row"><button type="button" data-a="del" id="dDel">Xóa</button><span style="display:flex;gap:8px"><button type="button" data-a="close">Đóng</button><button class="main">Lưu</button></span></div></form></dialog>
+<div id="toast" hidden role="status"><span id="tMsg"></span><button id="tUndo" data-a="undo">Hoàn tác</button></div>
+<script src="store.js"></script><script src="app.js"></script></body></html>
